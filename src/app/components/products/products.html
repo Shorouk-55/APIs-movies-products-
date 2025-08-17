@@ -1,0 +1,27 @@
+<section class="py-5">
+  <div class="container text-center">
+    <h2 class="text-uppercase text-primary">products</h2>
+    <div class="row g-sm-1 g-md-2 py-5">
+      @for (product of allproducts; track $index) {
+      <div class="col-sm-12 col-md-3">
+        <div class="card h-100 p-2 d-flex flex-column" style="width: 18rem">
+          <img
+            [src]="product.image"
+            class="card-img-top h-50"
+            alt="{{ product.title }}"
+          />
+          <div class="card-body text-center d-flex flex-column">
+            <h5 class="card-title">
+              {{ product.title.split(" ", 6).join(" ") }}
+            </h5>
+            <p class="card-text">
+              {{ product.description.split(" ", 20).join(" ") }}
+            </p>
+            <a href="#" class="btn btn-primary mt-auto">Show Details</a>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</section>

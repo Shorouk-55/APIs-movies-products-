@@ -1,0 +1,32 @@
+<section class="py-5">
+  <div class="container text-center">
+    <h2 class="text-uppercase text-primary">movies</h2>
+    <div class="row g-sm-1 g-md-2 py-5">
+      @for (movie of allmovies; track $index) {
+      <div class="col-sm-12 col-md-3">
+        <div class="card h-100 p-2">
+          <img
+            [src]="'https://image.tmdb.org/t/p/w500' + movie.backdrop_path"
+            class="card-img-top"
+            alt="{{ movie.title }}"
+          />
+          <div class="card-body">
+            <h5 class="card-title">{{ movie.title }}</h5>
+            <p class="card-text">
+              {{ movie.overview.split(" ", 20).join(" ") }}
+            </p>
+            <a href="#" class="btn btn-primary">Show Details</a>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+    <div #myel class="bg-primary text-light text-center p-5">
+      <h2>recommended for you</h2>
+    </div>
+
+    @defer (on viewport(myel); prefetch on idle ) {
+    <app-recommendation></app-recommendation>
+    }
+  </div>
+</section>
